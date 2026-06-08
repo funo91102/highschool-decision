@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中投區頂尖高中：親子適性決策評估盤</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        .slider-thumb::-webkit-slider-thumb {
+            -webkit-appearance: none; appearance: none;
+            width: 20px; height: 20px; border-radius: 50%;
+            background: #2b6cb0; cursor: pointer; transition: background .15s ease-in-out;
+        }
+        .slider-thumb::-webkit-slider-thumb:hover { background: #1a365d; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+    <header class="bg-gradient-to-r from-blue-800 to-indigo-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center justify-between">
+            <div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight mb-2">🧭 中投區頂尖高中親子決策盤</h1>
+                <p class="text-blue-100 max-w-2xl text-sm sm:text-base">
+                    基準點：<span class="font-bold text-yellow-300 border-b border-yellow-300">南屯區豐富公園旁</span>。<br>
+                    納入頂尖公立高中與自備「直升優勢」的衛道高中，全面評估交通、升學表現與適性指標。
+                </p>
+            </div>
+            <div class="mt-4 md:mt-0 bg-white/10 backdrop-blur rounded-lg p-3 text-sm border border-white/20">
+                <p><i class="fa-solid fa-house-user text-yellow-300 mr-2"></i><strong>家庭討論專用版 (2026/06)</strong></p>
+                <p class="text-blue-200 text-xs mt-1">內建最新升學數據、直升變數與加權百分位計算</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="lg:col-span-2 space-y-6">
+                
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center mb-4">
+                        <span class="bg-blue-100 text-blue-700 font-bold rounded-full w-8 h-8 flex items-center justify-center mr-3">1</span>
+                        <h2 class="text-xl font-bold">設定重視價值 (核心權重)</h2>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-6">請與兒子討論，決定以下五個維度在你們心中的「重要程度」：</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                            <label class="block text-xs font-semibold text-slate-700 mb-2"><i class="fa-solid fa-bus text-blue-500 mr-1"></i> 交通通勤便利度</label>
+                            <input type="range" id="weightCommute" min="1" max="5" value="3" class="w-full h-2 bg-slate-200 rounded-lg appearance-none slider-thumb mb-2" oninput="calculate()">
+                            <div class="flex justify-between text-xs font-bold text-blue-600"><span class="text-slate-400 font-normal">不介意遠</span> <span id="lbl_wCommute">3 / 5</span></div>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                            <label class="block text-xs font-semibold text-slate-700 mb-2"><i class="fa-solid fa-users text-indigo-500 mr-1"></i> 校風與同儕適應</label>
+                            <input type="range" id="weightCulture" min="1" max="5" value="3" class="w-full h-2 bg-slate-200 rounded-lg appearance-none slider-thumb mb-2" oninput="calculate()">
+                            <div class="flex justify-between text-xs font-bold text-indigo-600"><span class="text-slate-400 font-normal">隨遇而安</span> <span id="lbl_wCulture">3 / 5</span></div>
+                        </div>
+                        <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                            <label class="block text-xs font-semibold text-slate-700 mb-2"><i class="fa-solid fa-microscope text-teal-500 mr-1"></i> 學校特色資源</label>
+                            <input type="range" id="weightResource" min="1" max="5" value="3" class="w-full h-2 bg-slate-200 rounded-lg appearance-none slider-thumb mb-2" oninput="calculate()">
+                            <div class="flex justify-between text-xs font-bold text-teal-600"><span class="text-slate-400 font-normal">一般即可</span> <span id="lbl_wResource">3 / 5</span></div>
+                        </div>
+                        <div class="bg-rose-50 p-4 rounded-lg border border-rose-100">
+                            <label class="block text-xs font-semibold text-slate-700 mb-2"><i class="fa-solid fa-graduation-cap text-rose-500 mr-1"></i> 頂大醫科升學率</label>
+                            <input type="range" id="weightAcademic" min="1" max="5" value="4" class="w-full h-2 bg-rose-200 rounded-lg appearance-none slider-thumb mb-2" oninput="calculate()">
+                            <div class="flex justify-between text-xs font-bold text-rose-600"><span class="text-slate-400 font-normal">不在意</span> <span id="lbl_wAcademic">4 / 5</span></div>
+                        </div>
+                        <div class="bg-amber-50 p-4 rounded-lg border border-amber-100">
+                            <label class="block text-xs font-semibold text-slate-700 mb-2"><i class="fa-solid fa-star text-amber-500 mr-1"></i> 繁星推薦優勢</label>
+                            <input type="range" id="weightStarPlan" min="1" max="5" value="3" class="w-full h-2 bg-amber-200 rounded-lg appearance-none slider-thumb mb-2" oninput="calculate()">
+                            <div class="flex justify-between text-xs font-bold text-amber-600"><span class="text-slate-400 font-normal">不考慮繁星</span> <span id="lbl_wStarPlan">3 / 5</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <div class="flex items-center mb-4">
+                        <span class="bg-indigo-100 text-indigo-700 font-bold rounded-full w-8 h-8 flex items-center justify-center mr-3">2</span>
+                        <h2 class="text-xl font-bold">微調各校分數與檢視評估</h2>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-6">點擊各校「展開說明」按鈕可閱讀詳細分析，並可自由拖拉滑桿微調分數：</p>
+                    
+                    <div class="space-y-6">
+
+                        <div class="bg-white rounded-lg border border-sky-300 shadow-sm overflow-hidden ring-1 ring-sky-100">
+                            <div class="bg-sky-50 hover:bg-sky-100 p-3 px-4 flex justify-between items-center cursor-pointer transition" onclick="toggleDetails('wdsh')">
+                                <h3 class="font-bold text-lg text-sky-900"><i class="fa-solid fa-shield-halved text-sky-600 mr-2"></i>衛道高中 (直升優勢)</h3>
+                                <div class="text-sm font-bold text-sky-700 flex items-center">
+                                    <span class="mr-2">點擊展開說明</span>
+                                    <i id="icon_wdsh" class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex flex-col sm:flex-row gap-2 mb-4">
+                                    <span class="bg-sky-100 text-sky-800 text-xs px-2.5 py-1 rounded-full font-semibold">⏱️ 通勤：約 45-55 分 (具校車常規路線)</span>
+                                    <span class="bg-amber-100 text-amber-800 text-xs px-2.5 py-1 rounded border border-amber-200">📊 中部私校龍頭，應屆頂大醫科實力極度強勁</span>
+                                </div>
+                                <div id="details_wdsh" class="hidden mb-5 p-4 bg-slate-50 rounded-lg border border-slate-200 text-sm space-y-2">
+                                    <p><strong class="text-blue-700"><i class="fa-solid fa-bus text-blue-500 w-4 text-center mr-1"></i>通勤交通：</strong>位於北屯區四平路。從豐富公園出發大眾運輸需捷運綠線轉公車，時間較長；但學校具備極完善的校車網絡，大部分直升學子可搭乘專車，上下學時間相對固定。</p>
+                                    <p><strong class="text-amber-600"><i class="fa-solid fa-lightbulb text-amber-500 w-4 text-center mr-1"></i>最大亮點：</strong>直升班組（甲乙組）凝聚了國中部的頂尖菁英，六年一貫免去重新適應高中的環境陣痛，在大考（個人申請與分科測驗）的醫科天花板完全具備抗衡台中一中的實力。</p>
+                                    <p><strong class="text-green-700"><i class="fa-solid fa-circle-check text-green-500 w-4 text-center mr-1"></i>優點：</strong>環境、師資、同儕高度熟悉，高一即可無縫接軌衝刺學術；私校對考試節奏與複習進度管控極度扎實，集體讀書風氣高昂。</p>
+                                    <p><strong class="text-rose-700"><i class="fa-solid fa-circle-exclamation text-rose-500 w-4 text-center mr-1"></i>需考量問題：</strong>直升班高手過度密集，校內百分比競爭慘烈，導致「繁星推薦」的名額極難爭取；私校常規與生活管理較公立學校嚴格，校園自由度相對受限。</p>
+                                </div>
+                                <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                                    <div><label class="text-xs text-slate-500">交通: <span id="lbl_wdsh_com" class="font-bold text-slate-800">5</span></label><input type="range" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none slider-thumb" id="val_wdsh_com" min="1" max="10" value="5" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-slate-500">校風: <span id="lbl_wdsh_cul" class="font-bold text-slate-800">9</span></label><input type="range" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none slider-thumb" id="val_wdsh_cul" min="1" max="10" value="9" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-slate-500">資源: <span id="lbl_wdsh_res" class="font-bold text-slate-800">9</span></label><input type="range" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none slider-thumb" id="val_wdsh_res" min="1" max="10" value="9" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-rose-600 font-bold">升學: <span id="lbl_wdsh_aca" class="font-bold">10</span></label><input type="range" class="w-full h-1.5 bg-rose-200 rounded-lg appearance-none slider-thumb" id="val_wdsh_aca" min="1" max="10" value="10" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-amber-600 font-bold">繁星: <span id="lbl_wdsh_star" class="font-bold">4</span></label><input type="range" class="w-full h-1.5 bg-amber-200 rounded-lg appearance-none slider-thumb" id="val_wdsh_star" min="1" max="10" value="4" oninput="calculate()"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg border border-slate-300 shadow-sm overflow-hidden">
+                            <div class="bg-slate-100 hover:bg-slate-200 p-3 px-4 flex justify-between items-center cursor-pointer transition" onclick="toggleDetails('tachy')">
+                                <h3 class="font-bold text-lg text-slate-900"><i class="fa-solid fa-school text-red-600 mr-2"></i>台中一中</h3>
+                                <div class="text-sm font-bold text-blue-600 flex items-center">
+                                    <span class="mr-2">點擊展開說明</span>
+                                    <i id="icon_tachy" class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex flex-col sm:flex-row gap-2 mb-4">
+                                    <span class="bg-red-100 text-red-800 text-xs px-2.5 py-1 rounded-full font-semibold">⏱️ 通勤：約 26 分 (五權車站直達)</span>
+                                    <span class="bg-rose-100 text-rose-800 text-xs px-2.5 py-1 rounded border border-rose-200">📊 113年錄取頂大356人，台大醫11人</span>
+                                </div>
+                                <div id="details_tachy" class="hidden mb-5 p-4 bg-slate-50 rounded-lg border border-slate-200 text-sm space-y-2">
+                                    <p><strong class="text-blue-700"><i class="fa-solid fa-bus text-blue-500 w-4 text-center mr-1"></i>通勤交通：</strong>由豐富公園步行至五權車站，搭乘台鐵至台中車站轉乘公車或YouBike，全程約 26 分鐘。</p>
+                                    <p><strong class="text-amber-600"><i class="fa-solid fa-lightbulb text-amber-500 w-4 text-center mr-1"></i>最大亮點：</strong>中部最強學術殿堂，高階科學、物理古董儀器修復實作盛行，自由學風極限激發潛能。</p>
+                                    <p><strong class="text-green-700"><i class="fa-solid fa-circle-check text-green-500 w-4 text-center mr-1"></i>優點：</strong>頂尖同儕效應強烈、擁有豐富的大學端先修平臺與先修學分對接、學生社團自治獨立性極高。</p>
+                                    <p><strong class="text-rose-700"><i class="fa-solid fa-circle-exclamation text-rose-500 w-4 text-center mr-1"></i>需考量問題：</strong>升學競爭壓力極大，若非高度自律或抗壓性強，易在「強手如林」中產生挫折感；校排競爭慘烈，繁星推薦取得難度極高。</p>
+                                </div>
+                                <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                                    <div><label class="text-xs text-slate-500">交通: <span id="lbl_tachy_com" class="font-bold text-slate-800">9</span></label><input type="range" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none slider-thumb" id="val_tachy_com" min="1" max="10" value="9" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-slate-500">校風: <span id="lbl_tachy_cul" class="font-bold text-slate-800">8</span></label><input type="range" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none slider-thumb" id="val_tachy_cul" min="1" max="10" value="8" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-slate-500">資源: <span id="lbl_tachy_res" class="font-bold text-slate-800">10</span></label><input type="range" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none slider-thumb" id="val_tachy_res" min="1" max="10" value="10" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-rose-600 font-bold">升學: <span id="lbl_tachy_aca" class="font-bold">10</span></label><input type="range" class="w-full h-1.5 bg-rose-200 rounded-lg appearance-none slider-thumb" id="val_tachy_aca" min="1" max="10" value="10" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-amber-600 font-bold">繁星: <span id="lbl_tachy_star" class="font-bold">2</span></label><input type="range" class="w-full h-1.5 bg-amber-200 rounded-lg appearance-none slider-thumb" id="val_tachy_star" min="1" max="10" value="2" oninput="calculate()"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg border border-slate-300 shadow-sm overflow-hidden">
+                            <div class="bg-slate-100 hover:bg-slate-200 p-3 px-4 flex justify-between items-center cursor-pointer transition" onclick="toggleDetails('shch')">
+                                <h3 class="font-bold text-lg text-slate-900"><i class="fa-solid fa-building-columns text-slate-600 mr-2"></i>興大附中</h3>
+                                <div class="text-sm font-bold text-blue-600 flex items-center">
+                                    <span class="mr-2">點擊展開說明</span>
+                                    <i id="icon_shch" class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex flex-col sm:flex-row gap-2 mb-4">
+                                    <span class="bg-slate-200 text-slate-700 text-xs px-2.5 py-1 rounded-full font-semibold">⏱️ 通勤：約 53 分 (跨區向南公車較耗時)</span>
+                                    <span class="bg-slate-200 text-slate-700 text-xs px-2.5 py-1 rounded border border-slate-300">📊 醫科與頂大穩定產出</span>
+                                </div>
+                                <div id="details_shch" class="hidden mb-5 p-4 bg-slate-50 rounded-lg border border-slate-200 text-sm space-y-2">
+                                    <p><strong class="text-blue-700"><i class="fa-solid fa-bus text-blue-500 w-4 text-center mr-1"></i>通勤交通：</strong>需向南跨區至大里，主要依賴市區公車，尖峰時刻較易受路況塞車影響，單程接近1小時。</p>
+                                    <p><strong class="text-amber-600"><i class="fa-solid fa-lightbulb text-amber-500 w-4 text-center mr-1"></i>最大亮點：</strong>與中興大學深度資源共享，高中生可進入興大實驗室、接受大學教授專題指導與大學學分預修。</p>
+                                    <p><strong class="text-green-700"><i class="fa-solid fa-circle-check text-green-500 w-4 text-center mr-1"></i>優點：</strong>理農醫學群資源深厚成熟，108課綱自主學習與課程地圖規劃完整，校風活潑穩健。</p>
+                                    <p><strong class="text-rose-700"><i class="fa-solid fa-circle-exclamation text-rose-500 w-4 text-center mr-1"></i>需考量問題：</strong>交通往返時間成本較高；校內競爭強度同樣偏高，繁星紅利屬於中等規模。</p>
+                                </div>
+                                <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                                    <div><label class="text-xs text-slate-500">交通: <span id="lbl_shch_com" class="font-bold text-slate-800">4</span></label><input type="range" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none slider-thumb" id="val_shch_com" min="1" max="10" value="4" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-slate-500">校風: <span id="lbl_shch_cul" class="font-bold text-slate-800">8</span></label><input type="range" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none slider-thumb" id="val_shch_cul" min="1" max="10" value="8" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-slate-500">資源: <span id="lbl_shch_res" class="font-bold text-slate-800">8</span></label><input type="range" class="w-full h-1.5 bg-slate-200 rounded-lg appearance-none slider-thumb" id="val_shch_res" min="1" max="10" value="8" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-rose-600 font-bold">升學: <span id="lbl_shch_aca" class="font-bold">9</span></label><input type="range" class="w-full h-1.5 bg-rose-200 rounded-lg appearance-none slider-thumb" id="val_shch_aca" min="1" max="10" value="9" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-amber-600 font-bold">繁星: <span id="lbl_shch_star" class="font-bold">5</span></label><input type="range" class="w-full h-1.5 bg-amber-200 rounded-lg appearance-none slider-thumb" id="val_shch_star" min="1" max="10" value="5" oninput="calculate()"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg border border-blue-200 shadow-sm overflow-hidden">
+                            <div class="bg-blue-50 hover:bg-blue-100 p-3 px-4 flex justify-between items-center cursor-pointer transition" onclick="toggleDetails('whsh')">
+                                <h3 class="font-bold text-lg text-slate-900"><i class="fa-solid fa-sun text-orange-500 mr-2"></i>文華高中</h3>
+                                <div class="text-sm font-bold text-blue-600 flex items-center">
+                                    <span class="mr-2">點擊展開說明</span>
+                                    <i id="icon_whsh" class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex flex-col sm:flex-row gap-2 mb-4">
+                                    <span class="bg-blue-100 text-blue-800 text-xs px-2.5 py-1 rounded-full font-semibold">⏱️ 通勤：約 36 分 (捷運綠線直達)</span>
+                                    <span class="bg-slate-200 text-slate-700 text-xs px-2.5 py-1 rounded border border-slate-300">📊 國立頂大率高</span>
+                                </div>
+                                <div id="details_whsh" class="hidden mb-5 p-4 bg-white rounded-lg border border-blue-100 text-sm space-y-2">
+                                    <p><strong class="text-blue-700"><i class="fa-solid fa-bus text-blue-500 w-4 text-center mr-1"></i>通勤交通：</strong>直接利用捷運綠線「豐樂公園站」至「文華高中站」，到站即到校，時間完全掌控不受天候影響。</p>
+                                    <p><strong class="text-amber-600"><i class="fa-solid fa-lightbulb text-amber-500 w-4 text-center mr-1"></i>最大亮點：</strong>新課綱前導核心名校，跨領域專題課程豐富，校風注重生活常規管理與適性全人展能。</p>
+                                    <p><strong class="text-green-700"><i class="fa-solid fa-circle-check text-green-500 w-4 text-center mr-1"></i>優點：</strong>捷運通勤能給予穩定的睡眠保障；校園氛圍溫和，新課綱選修課與美感教育在中投區風評極佳。</p>
+                                    <p><strong class="text-rose-700"><i class="fa-solid fa-circle-exclamation text-rose-500 w-4 text-center mr-1"></i>需考量問題：</strong>全校男生班級數相對較精緻；極端頂尖醫科的錄取人數相較一中或衛道略有差距。</p>
+                                </div>
+                                <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                                    <div><label class="text-xs text-slate-500">交通: <span id="lbl_whsh_com" class="font-bold text-slate-800">10</span></label><input type="range" class="w-full h-1.5 bg-blue-200 rounded-lg appearance-none slider-thumb" id="val_whsh_com" min="1" max="10" value="10" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-slate-500">校風: <span id="lbl_whsh_cul" class="font-bold text-slate-800">9</span></label><input type="range" class="w-full h-1.5 bg-blue-200 rounded-lg appearance-none slider-thumb" id="val_whsh_cul" min="1" max="10" value="9" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-slate-500">資源: <span id="lbl_whsh_res" class="font-bold text-slate-800">8</span></label><input type="range" class="w-full h-1.5 bg-blue-200 rounded-lg appearance-none slider-thumb" id="val_whsh_res" min="1" max="10" value="8" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-rose-600 font-bold">升學: <span id="lbl_whsh_aca" class="font-bold">8</span></label><input type="range" class="w-full h-1.5 bg-rose-200 rounded-lg appearance-none slider-thumb" id="val_whsh_aca" min="1" max="10" value="8" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-amber-600 font-bold">繁星: <span id="lbl_whsh_star" class="font-bold">6</span></label><input type="range" class="w-full h-1.5 bg-amber-200 rounded-lg appearance-none slider-thumb" id="val_whsh_star" min="1" max="10" value="6" oninput="calculate()"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg border border-green-200 shadow-sm overflow-hidden">
+                            <div class="bg-green-50 hover:bg-green-100 p-3 px-4 flex justify-between items-center cursor-pointer transition" onclick="toggleDetails('hmsh')">
+                                <h3 class="font-bold text-lg text-slate-900"><i class="fa-solid fa-leaf text-green-600 mr-2"></i>惠文高中</h3>
+                                <div class="text-sm font-bold text-blue-600 flex items-center">
+                                    <span class="mr-2">點擊展開說明</span>
+                                    <i id="icon_hmsh" class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex flex-col sm:flex-row gap-2 mb-4">
+                                    <span class="bg-green-100 text-green-800 text-xs px-2.5 py-1 rounded-full font-semibold">⏱️ 通勤：約 15-20 分 (南屯在地優勢)</span>
+                                    <span class="bg-slate-200 text-slate-700 text-xs px-2.5 py-1 rounded border border-slate-300">📊 繁星管道拼頂大策略極佳</span>
+                                </div>
+                                <div id="details_hmsh" class="hidden mb-5 p-4 bg-white rounded-lg border border-green-100 text-sm space-y-2">
+                                    <p><strong class="text-blue-700"><i class="fa-solid fa-bus text-blue-500 w-4 text-center mr-1"></i>通勤交通：</strong>同屬南屯區（靠近文心森林公園），不論是搭公車或騎 YouBike 均在 20 分鐘車程內，具備強大地緣紅利。</p>
+                                    <p><strong class="text-amber-600"><i class="fa-solid fa-lightbulb text-amber-500 w-4 text-center mr-1"></i>最大亮點：</strong>中部極具代表性的國際化高中，擁有先進的數位天文台與多元第二外語（法、德、西等）選修機制。</p>
+                                    <p><strong class="text-green-700"><i class="fa-solid fa-circle-check text-green-500 w-4 text-center mr-1"></i>優點：</strong>近距離可節省每日通勤體力；國際姊妹校與海外移動力資源豐富；是操作「繁星推薦」搶進頂大醫科的最佳戰略跳板。</p>
+                                    <p><strong class="text-rose-700"><i class="fa-solid fa-circle-exclamation text-rose-500 w-4 text-center mr-1"></i>需考量問題：</strong>若想拿繁星優勢，必須進入校排最前端（1%~2%）並穩定維持；在分科測驗與個人申請的後段衝刺能量，公立前三志願仍具備較高同儕基底。</p>
+                                </div>
+                                <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                                    <div><label class="text-xs text-slate-500">交通: <span id="lbl_hmsh_com" class="font-bold text-slate-800">10</span></label><input type="range" class="w-full h-1.5 bg-green-200 rounded-lg appearance-none slider-thumb" id="val_hmsh_com" min="1" max="10" value="10" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-slate-500">校風: <span id="lbl_hmsh_cul" class="font-bold text-slate-800">8</span></label><input type="range" class="w-full h-1.5 bg-green-200 rounded-lg appearance-none slider-thumb" id="val_hmsh_cul" min="1" max="10" value="8" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-slate-500">資源: <span id="lbl_hmsh_res" class="font-bold text-slate-800">9</span></label><input type="range" class="w-full h-1.5 bg-green-200 rounded-lg appearance-none slider-thumb" id="val_hmsh_res" min="1" max="10" value="9" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-rose-600 font-bold">升學: <span id="lbl_hmsh_aca" class="font-bold">7</span></label><input type="range" class="w-full h-1.5 bg-rose-200 rounded-lg appearance-none slider-thumb" id="val_hmsh_aca" min="1" max="10" value="7" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-amber-600 font-bold">繁星: <span id="lbl_hmsh_star" class="font-bold text-amber-700">10</span></label><input type="range" class="w-full h-1.5 bg-amber-200 rounded-lg appearance-none slider-thumb" id="val_hmsh_star" min="1" max="10" value="10" oninput="calculate()"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-lg border border-purple-200 shadow-sm overflow-hidden">
+                            <div class="bg-purple-50 hover:bg-purple-100 p-3 px-4 flex justify-between items-center cursor-pointer transition" onclick="toggleDetails('ctsp')">
+                                <h3 class="font-bold text-lg text-slate-900"><i class="fa-solid fa-flask text-purple-600 mr-2"></i>中科實中</h3>
+                                <div class="text-sm font-bold text-blue-600 flex items-center">
+                                    <span class="mr-2">點擊展開說明</span>
+                                    <i id="icon_ctsp" class="fa-solid fa-chevron-down transition-transform duration-300"></i>
+                                </div>
+                            </div>
+                            <div class="p-4">
+                                <div class="flex flex-col sm:flex-row gap-2 mb-4">
+                                    <span class="bg-purple-100 text-purple-800 text-xs px-2.5 py-1 rounded-full font-semibold">⏱️ 通勤：約 101 分 (大雅園區建議住校)</span>
+                                    <span class="bg-rose-100 text-rose-800 text-xs px-2.5 py-1 rounded border border-rose-200">📊 114年創雙應屆台大/陽交醫科紀錄</span>
+                                </div>
+                                <div id="details_ctsp" class="hidden mb-5 p-4 bg-white rounded-lg border border-purple-100 text-sm space-y-2">
+                                    <p><strong class="text-blue-700"><i class="fa-solid fa-bus text-blue-500 w-4 text-center mr-1"></i>通勤交通：</strong>座落於大雅中部科學園區，大眾運輸單程需1.5小時以上，若選擇此校，通常需高度考慮「申請住校」或搭配特定交通配套。</p>
+                                    <p><strong class="text-amber-600"><i class="fa-solid fa-lightbulb text-amber-500 w-4 text-center mr-1"></i>最大亮點：</strong>國科會直轄實驗高中，擁有高科技園區產學、雙語部交流與精緻小班師徒制資源（114年產出應屆台大與陽交大醫學系）。</p>
+                                    <p><strong class="text-green-700"><i class="fa-solid fa-circle-check text-green-500 w-4 text-center mr-1"></i>優點：</strong>師生比極佳，理科探究與資訊實作環境非常新穎、頂尖學生實力天花板極高。</p>
+                                    <p><strong class="text-rose-700"><i class="fa-solid fa-circle-exclamation text-rose-500 w-4 text-center mr-1"></i>需考量問題：</strong>地理位置太遠是每日通勤之痛；學生總人數基數太小，導致繁星推薦的容錯率與名額空間相對受限。</p>
+                                </div>
+                                <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+                                    <div><label class="text-xs text-slate-500">交通: <span id="lbl_ctsp_com" class="font-bold text-slate-800">2</span></label><input type="range" class="w-full h-1.5 bg-purple-200 rounded-lg appearance-none slider-thumb" id="val_ctsp_com" min="1" max="10" value="2" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-slate-500">校風: <span id="lbl_ctsp_cul" class="font-bold text-slate-800">8</span></label><input type="range" class="w-full h-1.5 bg-purple-200 rounded-lg appearance-none slider-thumb" id="val_ctsp_cul" min="1" max="10" value="8" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-slate-500">資源: <span id="lbl_ctsp_res" class="font-bold text-slate-800">9</span></label><input type="range" class="w-full h-1.5 bg-purple-200 rounded-lg appearance-none slider-thumb" id="val_ctsp_res" min="1" max="10" value="9" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-rose-600 font-bold">升學: <span id="lbl_ctsp_aca" class="font-bold">9</span></label><input type="range" class="w-full h-1.5 bg-rose-200 rounded-lg appearance-none slider-thumb" id="val_ctsp_aca" min="1" max="10" value="9" oninput="calculate()"></div>
+                                    <div><label class="text-xs text-amber-600 font-bold">繁星: <span id="lbl_ctsp_star" class="font-bold">3</span></label><input type="range" class="w-full h-1.5 bg-amber-200 rounded-lg appearance-none slider-thumb" id="val_ctsp_star" min="1" max="10" value="3" oninput="calculate()"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 sticky top-6">
+                    <div class="flex items-center mb-6">
+                        <span class="bg-teal-100 text-teal-700 font-bold rounded-full w-8 h-8 flex items-center justify-center mr-3">3</span>
+                        <h2 class="text-xl font-bold">適配度綜合分析</h2>
+                    </div>
+                    
+                    <div id="leaderboard" class="space-y-3 mb-6">
+                        </div>
+
+                    <div class="border-t border-slate-200 pt-5">
+                        <h3 class="text-sm font-bold text-slate-800 mb-3"><i class="fa-solid fa-comments text-blue-600 mr-2"></i>親子討論引導：</h3>
+                        <div id="discussion_guide" class="bg-blue-50 rounded-lg p-4 text-sm text-slate-700 border border-blue-100">
+                            </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        const schools = [
+            { id: 'wdsh', name: '衛道高中', icon: 'fa-shield-halved text-sky-600', 
+              advice: '衛道高中部(尤其是直升班)的升學天花板極深。你可以跟兒子聊聊：「你已經熟悉了衛道的環境和高強度節奏，直升能省下適應新學校、新交友圈的時間，直接全力衝刺醫科頂大；但你是否會想跳出舒適圈，去外面的公立高中（如一中）看不同的風景？」' },
+            { id: 'tachy', name: '台中一中', icon: 'fa-school text-red-600', 
+              advice: '一中是中部大考申請的第一龍頭(113年台大醫11人)。可以問兒子：「你準備好面對身邊都是各校頂尖怪獸的環境了嗎？你會覺得這種自由且充滿高手的氛圍很刺激，還是留在衛道由老師幫忙規劃好節奏更適合你的個性？」' },
+            { id: 'whsh', name: '文華高中', icon: 'fa-sun text-orange-500', 
+              advice: '文華具備極佳的捷運通勤優勢，校風穩健。可以問兒子：「每天省下來的通勤與適應時間，如果拿來投資在108課綱的特色多元選修上，你有信心在這邊維持在校最前端名次嗎？」' },
+            { id: 'hmsh', name: '惠文高中', icon: 'fa-leaf text-green-600', 
+              advice: '惠文離家極近，是「繁星推薦」搶進頂大的黃金戰術跳板。可以問兒子：「如果我們的核心目標是靠『校內排名百分比（繁星）』來拼頂大醫科，你願意選擇在離家最近、壓力稍緩的環境下，穩定拿下校排前1%嗎？」' },
+            { id: 'shch', name: '興大附中', icon: 'fa-building-columns text-slate-600', 
+              advice: '興大附中的理農醫學群有興大資源強力支援。可以問兒子：「你願意每天花兩小時來回大里通勤，換取進入大學實驗室做高階專題、做學習歷程的機會嗎？」' },
+            { id: 'ctsp', name: '中科實中', icon: 'fa-flask text-purple-600', 
+              advice: '中科實中114年創下雙應屆錄取頂尖台大/陽交醫科紀錄，精緻小班資源多。可以問兒子：「為了這種高科技與雙語環境，你願意接受住校、提早學習獨立生活嗎？」' }
+        ];
+
+        function calculate() {
+            const wCom = parseFloat(document.getElementById('weightCommute').value);
+            const wCul = parseFloat(document.getElementById('weightCulture').value);
+            const wRes = parseFloat(document.getElementById('weightResource').value);
+            const wAca = parseFloat(document.getElementById('weightAcademic').value); 
+            const wStar = parseFloat(document.getElementById('weightStarPlan').value); 
+
+            document.getElementById('lbl_wCommute').innerText = `${wCom} / 5`;
+            document.getElementById('lbl_wCulture').innerText = `${wCul} / 5`;
+            document.getElementById('lbl_wResource').innerText = `${wRes} / 5`;
+            document.getElementById('lbl_wAcademic').innerText = `${wAca} / 5`;
+            document.getElementById('lbl_wStarPlan').innerText = `${wStar} / 5`;
+
+            const totalWeight = wCom + wCul + wRes + wAca + wStar;
+            let results = [];
+
+            schools.forEach(school => {
+                const sCom = parseFloat(document.getElementById(`val_${school.id}_com`).value);
+                const sCul = parseFloat(document.getElementById(`val_${school.id}_cul`).value);
+                const sRes = parseFloat(document.getElementById(`val_${school.id}_res`).value);
+                const sAca = parseFloat(document.getElementById(`val_${school.id}_aca`).value);
+                const sStar = parseFloat(document.getElementById(`val_${school.id}_star`).value);
+
+                document.getElementById(`lbl_${school.id}_com`).innerText = sCom;
+                document.getElementById(`lbl_${school.id}_cul`).innerText = sCul;
+                document.getElementById(`lbl_${school.id}_res`).innerText = sRes;
+                document.getElementById(`lbl_${school.id}_aca`).innerText = sAca;
+                document.getElementById(`lbl_${school.id}_star`).innerText = sStar;
+
+                const rawScore = ((sCom * wCom) + (sCul * wCul) + (sRes * wRes) + (sAca * wAca) + (sStar * wStar)) / totalWeight;
+                const finalScore = Math.round(rawScore * 10 * 10) / 10;
+
+                results.push({ ...school, score: finalScore });
+            });
+
+            results.sort((a, b) => b.score - a.score);
+
+            const leaderboard = document.getElementById('leaderboard');
+            leaderboard.innerHTML = '';
+
+            results.forEach((item, index) => {
+                const isTop = index === 0;
+                const bgClass = isTop ? 'bg-gradient-to-r from-blue-50 to-indigo-50 border-blue-200' : 'bg-slate-50 border-slate-100';
+                const barColor = isTop ? 'bg-blue-600' : 'bg-slate-400';
+                const rankBadge = isTop ? '🏆 最佳推薦' : `第 ${index + 1} 順位`;
+                
+                const card = `
+                    <div class="p-3 rounded-lg border ${bgClass}">
+                        <div class="flex justify-between items-center mb-2">
+                            <div class="font-bold text-sm sm:text-base"><i class="fa-solid ${item.icon} mr-1"></i> ${item.name}</div>
+                            <div class="text-xs font-bold text-white ${isTop ? 'bg-blue-600' : 'bg-slate-500'} px-2 py-0.5 rounded-full">${rankBadge}</div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="flex-grow bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                <div class="${barColor} h-full transition-all duration-500 ease-out" style="width: ${item.score}%"></div>
+                            </div>
+                            <div class="text-sm font-bold w-12 text-right ${isTop ? 'text-blue-700' : 'text-slate-600'}">${item.score}</div>
+                        </div>
+                    </div>
+                `;
+                leaderboard.insertAdjacentHTML('beforeend', card);
+            });
+
+            const topSchool = results[0];
+            document.getElementById('discussion_guide').innerHTML = `
+                <p class="mb-2 text-blue-900">經權重統計，目前最契合設定的學校為 <strong>${topSchool.name}</strong>。</p>
+                <div class="bg-white/60 p-3 rounded border border-blue-200/50 mt-2">
+                    <p class="text-blue-800 italic font-medium leading-relaxed">💬 "${topSchool.advice}"</p>
+                </div>
+            `;
+        }
+
+        function toggleDetails(schoolId) {
+            const detailsDiv = document.getElementById(`details_${schoolId}`);
+            const icon = document.getElementById(`icon_${schoolId}`);
+            
+            if (detailsDiv.classList.contains('hidden')) {
+                detailsDiv.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                detailsDiv.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        window.onload = calculate;
+    </script>
+</body>
+</html>
